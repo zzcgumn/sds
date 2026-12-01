@@ -9,7 +9,7 @@ far.
 
 Declarer play is a decision process over a hidden layout. The library
 turns it into a search over the belief space. The theory is in
-[`algorithm.md`](replenished_belief_evaluation/algorithm.md). This
+[`problem_definition.md`](algorithms/problem_definition.md). This
 document does not repeat it. It covers the terms and the entry points in
 Python and C++.
 
