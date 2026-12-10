@@ -96,7 +96,7 @@ Brute force searching for an optimal declarer play strategy is not computational
 
 ### Replenished Belief Evaluation
 
-This algorithm assumes local defender models, which introduces a Markow property for search nodes. Each observed card gives rise to a smaller problem of exactly the same character and $P_make$ can be evaluated recursively. See [replenished belief evaluation](replenished_belief_evaluation.md) for further details.
+This algorithm assumes local defender models, which introduces a Markov property for search nodes. Each observed card gives rise to a smaller problem of exactly the same character and $P_make$ can be evaluated recursively. See [replenished belief evaluation](replenished_belief_evaluation.md) for further details.
 
 ### Alpha Mu Search
 

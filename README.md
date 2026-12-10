@@ -10,10 +10,10 @@ Four documents, in the order you are likely to want them:
 | [`docs/belief_space_local_evaluation.md`](docs/belief_space_local_evaluation.md) | using the library, in Python or C++ |
 | [`docs/module_map.md`](docs/module_map.md) | changing it: which header holds what, and the conventions across all of them |
 | [`specs/replenished-belief-evaluation.md`](specs/replenished-belief-evaluation.md) | the design record: every capability-wide contract, and why |
-| [`docs/replenished_belief_evaluation/algorithm.md`](docs/replenished_belief_evaluation/algorithm.md) | the theory |
+| [`docs/algorithms/problem_definition.md`](docs/algorithms/problem_definition.md) | the theory |
 
 The measurements behind the defaults are
-[`.../benchmarks.md`](docs/replenished_belief_evaluation/benchmarks.md).
+[`.../benchmarks.md`](docs/algorithms/benchmarks.md).
 
 ## Layout
 

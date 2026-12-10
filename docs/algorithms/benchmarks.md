@@ -332,7 +332,7 @@ where the comparison holds. So no fraction is reported there.
   magnitude on one fixture shape: independent cut opportunities compound.
 - Tier 2 pays clearly on both fixtures tested. It is opt-in, through
   `EvaluateOptions::bound` and `EvaluateOptions::delta_is_double_dummy_optimal`.
-- The claim in `algorithm.md` that early cuts "speed up the search
+- The claim in `replenished_belief_evaluation.md` that early cuts "speed up the search
   significantly" is not contradicted. Made cuts are 20–46% of visited nodes
   everywhere measured, tier 1's tree fraction grows with `N`, and tier 2
   shows a clear net benefit on both fixtures.

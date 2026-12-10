@@ -11,7 +11,7 @@ The other three documents:
 - [`specs/replenished-belief-evaluation.md`](../specs/replenished-belief-evaluation.md):
   the design record, with every contract and invariant and the reasons for
   them. "The spec" in a header means this document.
-- [`docs/replenished_belief_evaluation/algorithm.md`](replenished_belief_evaluation/algorithm.md):
+- [`docs/algorithms/problem_definition.md`](algorithms/problem_definition.md):
   the theory.
 
 ## Map

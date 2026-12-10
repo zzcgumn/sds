@@ -616,9 +616,10 @@ the need.
 
 ## See also
 
-- [`algorithm.md`](replenished_belief_evaluation/algorithm.md): the
+- [`problem_definition.md`](algorithms/problem_definition.md): the
   theory. It covers the belief-space formulation, why it turns a POMDP
-  into a belief MDP, and the derivation of `P_make`.
+  into a belief MDP, and links to the `P_make` derivation for each
+  algorithm.
 - [`module_map.md`](module_map.md): which header holds what, and the
   conventions for all headers. Read it to change the library.
 - [`specs/replenished-belief-evaluation.md`](../specs/replenished-belief-evaluation.md):

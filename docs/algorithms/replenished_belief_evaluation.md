@@ -2,9 +2,9 @@
 
 This algorithm estimates $P_make$ recursively under the assumption that each node can be solved locally. This does, in bridge terms, correspond to declarer and defender models that are not capable of deceptive plays.
 
-## Local Defender Models and the Markow Property
+## Local Defender Models and the Markov Property
 
-Perfect-information defenders that scan the belief space, and adapt to $\pi$, are not fixed throughout as is assumed in the rest of this note. This is not a problem for a fixed $\pi$ but would be fatal for the brute force search sketched below.
+Local defender models only reason about the information available within the current branch of the search tree. This implies that each node in the search tree can be treated independently and all information that is available can be recorded in the belief space. This establishes a Markov property for the search tree.
 
 ## Recursive evaluation
 

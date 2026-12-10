@@ -19,7 +19,7 @@ plays one fixed declarer strategy against one fixed defender strategy over a
 *belief space*: the layouts consistent with everything observed so far.
 Declarer play is a Partially Observable Markov Decision Process over hidden
 layouts. The capability turns it into a search over the belief space, as
-[`algorithm.md`](../docs/replenished_belief_evaluation/algorithm.md)
+[`problem_definition.md`](../docs/algorithms/problem_definition.md)
 describes. This spec cites that theory and does not restate it.
 
 The capability has these parts:
