@@ -58,8 +58,6 @@ South is declaring and plays the ace of spades. Double-dummy analysis treats the
 
 The research in this note uses double-dummy defenders with heuristics. The heuristics select from a subset of double-dummy optimal cards to avoid the worst of these problems. They resemble "low in second seat", "high in third seat" and other defensive rules of thumb. When they are a good enough approximation of a perfect-information defender requires further research.
 
-Note that these heuristics are not guaranteed to stay within the requirements for the $\mathbf{W}_{\pi,\delta}$ based formulation above. The advanced probability theory formulation is needed to demonstrate that the recursive algorithm is still sound.
-
 ### Scanning declarer's belief space
 
 Perfect-information defenders have access to the current layout as well as the information available to declarer and can thus deduce declarer's belief space. They can also deduce declarer's optimal plan $\pi$ for each possible card and can thus choose the card that minimises declarer's number of tricks. They may, however, choose a play that concedes declarer a chance of overtricks. In exchange they gain a greater probability that declarer misjudges the layout and fails to make the contract. Deceptive plays are discussed further below.
@@ -92,12 +90,24 @@ This formula holds because $P(make \mid doomed)$ is zero by definition. Formally
 
 ## Algorithms for Evaluating a Declarer Play Strategy
 
-Brute force searching for an optimal declarer play strategy is not computationally feasible. Hence, these algorithms evaluate the likelihood that a given declarer play strategy will succeed. We will use the term search strategy for declarer strategy which may return two or more cards to explore. The idea is that working with strategies might make it possible to train a declarer agent to build a strategy from steps like draw trumps, take a finesse, set up a side suite etc.
+Brute force searching for an optimal declarer play strategy is not computationally feasible. Hence, these algorithms evaluate the likelihood that a given declarer play strategy will succeed. The idea is that working with strategies might make it possible to train a declarer agent to build a strategy from steps like draw trumps, take a finesse, set up a side suit etc.
 
 ### Replenished Belief Evaluation
 
-This algorithm assumes local defender models, which introduces a Markov property for search nodes. Each observed card gives rise to a smaller problem of exactly the same character and $P_make$ can be evaluated recursively. See [replenished belief evaluation](replenished_belief_evaluation.md) for further details.
+This algorithm assumes local defender models, which introduces a Markov property for search nodes. Each observed card gives rise to a smaller problem of exactly the same character and $P_{make}$ can be evaluated recursively. See [replenished belief evaluation](replenished_belief_evaluation.md) for further details.
 
 ### Alpha Mu Search
 
-Each layout in the belief space is tagged as win or loss depending on whether declarer would make the contract should declarer find out that this is the actual layout. Observing a card played by the defenders returns a new set of win loss tags. All sets of win loss tags are forwarded to both declarer and defender nodes, this makes it possible to reason about non-local implications at each turn. See See [alpha mu search](alpha_mu.md) for further details and references to original work.
+Each layout in the belief space is tagged as win or loss depending on whether declarer would make the contract against defenders that minimize the probability that declarer's strategy succeeds. Observing a card played by the defenders returns a new set of win loss tags. All sets of win loss tags are visible to both declarer and defender nodes, this makes it possible to reason about non-local implications at each turn. See [alpha mu search](alpha_mu.md) for further details and references to original work.
+
+## Bibliography
+
+- Tristan Cazenave, Veronique Ventos, The αµ Search Algorithm for the Game of Bridge. In Monte Carlo Search Workshop at IJCAI 2020. https://doi.org/10.48550/arXiv.1911.07960
+- Tristan Cazenave, Swann Legras, Veronique Ventos, Optimizing αμ, Monte Carlo Search Workshop at IJCAI 2020. https://doi.org/10.48550/arXiv.2101.12639
+- David Williams, Probability with Martingales, Cambridge University Press, ISBN 0-521-40605-6
+- Junkang Li, Bruno Zanuttini, Veronique Ventos, Aidan N Gomez, Opponent-model search in games with incomplete information, Proceedings of the AAAI Conference on Artificial Intelligence, Vol. 38, No. 9, pp. 9840–9847, 2024. https://doi.org/10.1609/aaai.v38i9.28844
+- Ian Frank and David Basin, A theoretical and empirical investigation of search in imperfect information games, Theoretical Computer Science 252(1–2), 2001, pp. 217–256. https://www.sciencedirect.com/science/article/pii/S0304397500000839
+- Ian Frank and David Basin, Search in games with incomplete information: a case study using Bridge card play, Artificial Intelligence 100(1–2), 1998, pp. 87–123. https://www.sciencedirect.com/science/article/pii/S0004370297000829
+- Matthew L. Ginsberg, GIB: Imperfect Information in a Computationally Challenging Game, JAIR 14, 2001, pp. 303–358. https://arxiv.org/abs/1106.0669
+
+This bibliography is intended as an introduction to the existing literature. It is not a complete list of the original work underpinning this note.

@@ -1,6 +1,6 @@
 # Replenished Belief Evaluation
 
-This algorithm estimates $P_make$ recursively under the assumption that each node can be solved locally. This does, in bridge terms, correspond to declarer and defender models that are not capable of deceptive plays.
+This algorithm estimates $P_{make}$ recursively under the assumption that each node can be solved locally. This does, in bridge terms, correspond to declarer and defender models that are not capable of deceptive plays.
 
 ## Local Defender Models and the Markov Property
 
@@ -88,6 +88,8 @@ $$
 \sum_c w_i^{\left(\cdots, b, c \mid \pi \right)} &= w_i^{\left(\cdots, b \mid \pi \right)}
 \end{aligned}
 $$
+
+Note that defender heuristics are not guaranteed to stay within the requirements for this $\mathbf{W}_{\pi,\delta}$ based formulation. The advanced probability theory formulation is needed to demonstrate that the recursive algorithm is still sound.
 
 ## Early cuts
 
@@ -292,7 +294,7 @@ Defenders are modelled with perfect information and have access to declarer's be
 
 Note that Cazenave and Ventos use the term vector instead of indicator function.
 
-$\alpha\mu$-search does not allow the sample to be replenished. The recursion stops when at most one useful layout remains, which Cazenave and Ventos call a "world cut". A leaf node with one surviving layout is evaluated as declarer's double-dummy score. There is a risk that strategy fusion is reintroduced if this happens too early in the search tree.
+$\alpha\mu$-search can only replenish between searches. The recursion stops when at most one useful layout remains, which Cazenave and Ventos call a "world cut". A leaf node with one surviving layout is evaluated as declarer's double-dummy score. There is a risk that strategy fusion is reintroduced if this happens too early in the search tree.
 
 The advantage of the algorithm developed in this note lies in how the belief space can be sampled when searching the full space is infeasible. Chance nodes return an expectation and can be estimated from any representative sample. Min nodes return a per-layout minimum and cannot be resampled as layout identity is part of the value.
 
@@ -305,14 +307,4 @@ The approach can succeed because strategy fusion is ubiquitous, while the decept
 Finally, the algorithm can be adapted to the expected number of tricks. To do so, change the stopping time to $\tau = \inf \left \\{n: \bar{R}_n = \underline{R}_n\right \\}$. This is likely to increase the cost, as early cuts become less frequent.
 
 Martin Nygren, Maida Vale, August 2026
-## Bibliography
 
-- Tristan Cazenave, Veronique Ventos, The αµ Search Algorithm for the Game of Bridge. In Monte Carlo Search Workshop at IJCAI 2020. https://doi.org/10.48550/arXiv.1911.07960
-- Tristan Cazenave, Swann Legras, Veronique Ventos, Optimizing αμ, Monte Carlo Search Workshop at IJCAI 2020. https://doi.org/10.48550/arXiv.2101.12639
-- David Williams, Probability with Martingales, Cambridge University Press, ISBN 0-521-40605-6
-- Junkang Li, Bruno Zanuttini, Veronique Ventos, Aidan N Gomez, Opponent-model search in games with incomplete information, Proceedings of the AAAI Conference on Artificial Intelligence, Vol. 38, No. 9, pp. 9840–9847, 2024. https://doi.org/10.1609/aaai.v38i9.28844
-- Ian Frank and David Basin, A theoretical and empirical investigation of search in imperfect information games, Theoretical Computer Science 252(1–2), 2001, pp. 217–256. https://www.sciencedirect.com/science/article/pii/S0304397500000839
-- Ian Frank and David Basin, Search in games with incomplete information: a case study using Bridge card play, Artificial Intelligence 100(1–2), 1998, pp. 87–123. https://www.sciencedirect.com/science/article/pii/S0004370297000829
-- Matthew L. Ginsberg, GIB: Imperfect Information in a Computationally Challenging Game, JAIR 14, 2001, pp. 303–358. https://arxiv.org/abs/1106.0669
-
-This bibliography is intended as an introduction to the existing literature. It is not a complete list of the original work underpinning this note.
