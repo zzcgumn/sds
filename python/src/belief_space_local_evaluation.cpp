@@ -1739,7 +1739,8 @@ auto register_solver_seam_bindings(py::module_& module) -> void
             "Even over the touching sequences of every card tied for best,\n"
             "across suits. These cards are equally good but not equivalent:\n"
             "the positions differ, and the spread depends on how many suits\n"
-            "tie. This needs the advanced justification in algorithm.md.");
+            "tie. This needs the precise derivation in\n"
+            "docs/algorithms/replenished_belief_evaluation.md.");
 
     py::class_<PyDoubleDummyDefender>(
         module,

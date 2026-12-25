@@ -38,7 +38,7 @@ using StateKey = std::string;
 
 /// p: the probability that the defenders played a card sequence in one
 /// layout. In a BeliefEntry, a normalised posterior. A separate alias from
-/// SampleWeight, as in the notation of algorithm.md.
+/// SampleWeight, as in the notation of replenished_belief_evaluation.md.
 using Probability = double;
 
 /// kappa: the sample weight along a search path. 1/M at the root of a

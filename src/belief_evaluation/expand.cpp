@@ -22,7 +22,8 @@ namespace
         return card.suit * 100 + card.rank;
     }
 
-    /// Mass conservation (algorithm.md: Sigma_c w_i^(...,b,c) = w_i^(...,b)):
+    /// Mass conservation (replenished_belief_evaluation.md:
+    /// Sigma_c w_i^(...,b,c) = w_i^(...,b)):
     /// the children's masses sum to the parent's. Each delta distribution was
     /// already validated, so a failure here is an internal bug, not caller
     /// input. Called only inside assert(), so it vanishes under NDEBUG.

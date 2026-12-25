@@ -305,6 +305,3 @@ This note derives a recursive algorithm for calculating the probability that a d
 The approach can succeed because strategy fusion is ubiquitous, while the deceptive plays it does not model are not. Consider a deceptive play that concedes at least one overtrick when declarer reads the layout correctly, but is likely to win against a plausible plan. Such plays are rare in the author's experience. They differ from randomising cards to restrict declarer's read on the layout. For a deceptive play, the defender needs information about what declarer's belief space and plan might be.
 
 Finally, the algorithm can be adapted to the expected number of tricks. To do so, change the stopping time to $\tau = \inf \left \\{n: \bar{R}_n = \underline{R}_n\right \\}$. This is likely to increase the cost, as early cuts become less frequent.
-
-Martin Nygren, Maida Vale, August 2026
-

@@ -186,8 +186,8 @@ TEST_F(DefenderNodeTest, HandComputedPerChildValuesForAStochasticDefence)
 // --- a layout appearing in several children -------------------------------
 //
 // delta can split one layout's probability across more than one card.
-// algorithm.md notes this happens whenever the defenders have had more
-// than one real choice.
+// replenished_belief_evaluation.md notes this happens whenever the defenders
+// have had more than one real choice.
 
 TEST_F(DefenderNodeTest, ALayoutSplitIntoTwoChildrenIsAdvancedCorrectlyInBothChildrensCommonState)
 {

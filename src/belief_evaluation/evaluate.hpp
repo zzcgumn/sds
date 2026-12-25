@@ -87,7 +87,7 @@ struct SamplingOptions
     ///
     /// The trigger reads **only** `node.layouts.size()`. Anything else,
     /// such as `is_sample` or the number of made or dead layouts, biases
-    /// the result (algorithm.md).
+    /// the result (replenished_belief_evaluation.md).
     ///
     /// **Needs `sample_size`.** Without it, this field is ignored. Each scan
     /// is capped by `scan_budget`.

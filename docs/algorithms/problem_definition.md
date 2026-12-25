@@ -90,15 +90,21 @@ This formula holds because $P(make \mid doomed)$ is zero by definition. Formally
 
 ## Algorithms for Evaluating a Declarer Play Strategy
 
-Brute force searching for an optimal declarer play strategy is not computationally feasible. Hence, these algorithms evaluate the likelihood that a given declarer play strategy will succeed. The idea is that working with strategies might make it possible to train a declarer agent to build a strategy from steps like draw trumps, take a finesse, set up a side suit etc.
+Brute force searching for an optimal declarer play strategy is not computationally feasible. Hence, these algorithms evaluate the likelihood that a given declarer play strategy will succeed. The idea is that working with strategies might make it possible to train a declarer agent to build a strategy from steps like draw trumps, take a finesse, set up a side suite etc. The libraries also support strategies that may return two or more cards to evaluate, they are called search strategies. Cazenave et al. use $\alpha\mu$ to search, and here it evaluates a strategy or a restricted search. 
 
 ### Replenished Belief Evaluation
 
 This algorithm assumes local defender models, which introduces a Markov property for search nodes. Each observed card gives rise to a smaller problem of exactly the same character and $P_{make}$ can be evaluated recursively. See [replenished belief evaluation](replenished_belief_evaluation.md) for further details.
 
-### Alpha Mu Search
+### $\alpha\mu$ Search
 
-Each layout in the belief space is tagged as win or loss depending on whether declarer would make the contract against defenders that minimize the probability that declarer's strategy succeeds. Observing a card played by the defenders returns a new set of win loss tags. All sets of win loss tags are visible to both declarer and defender nodes, this makes it possible to reason about non-local implications at each turn. See [alpha mu search](alpha_mu.md) for further details and references to original work.
+Each layout in the belief space is tagged as win or loss depending on whether declarer would make the contract given the declarer play plan. Defender nodes are min nodes and defender models are allowed to take the declarer play plan into account when choosing a card to play. They may choose a card that is not double dummy optimal, but wins against the actual declarer play plan. This non-locality means that there is no Markov property even though the algorithm is still recursive. See [alpha mu search](alpha_mu.md) for further details.
+
+## Possible Future Research
+
+These algorithms evaluates the chance that a declarer play plan, or strategy, succeeds. My current thinking is that a library with examples strategies for draw trumps, take a finesse, take a double finesse, set up a suit etc could be used to train an agent to formulate declarer play strategies.
+
+Martin Nygren, Maida Vale, January 2027
 
 ## Bibliography
 

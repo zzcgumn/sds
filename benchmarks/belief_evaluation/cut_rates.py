@@ -18,7 +18,7 @@ Two parts:
        expansion, every callback) divided by delta_calls.
 
 Whether the results contradict the claim that early cuts speed up the
-search is judged in docs/replenished_belief_evaluation/benchmarks.md, not
+search is judged in docs/algorithms/benchmarks.md, not
 computed here.
 
 Usage (after `bazel build //benchmarks/belief_evaluation:instrument`):

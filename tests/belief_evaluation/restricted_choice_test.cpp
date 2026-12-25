@@ -15,7 +15,7 @@ namespace be = dds::belief_evaluation;
 
 // Tests restricted choice: declarer's belief about where a missing honour
 // sits must shift after a defender plays an honour, unless that play
-// carries no information. See docs/replenished_belief_evaluation/algorithm.md
+// carries no information. See docs/algorithms/replenished_belief_evaluation.md
 // for the theory.
 
 namespace

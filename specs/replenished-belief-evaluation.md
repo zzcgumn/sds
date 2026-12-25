@@ -90,8 +90,8 @@ non-goals" says what is absent.
     a layout.
 - **δ is independent of π and of the belief space.** It receives one layout
   (perfect information) and the asking seat, nothing more. This lets the
-  evaluator treat each node as an independent sub-problem, as `algorithm.md`
-  requires.
+  evaluator treat each node as an independent sub-problem, as
+  `replenished_belief_evaluation.md` requires.
 
 ### Renumbering and layout identity
 
@@ -132,8 +132,9 @@ non-goals" says what is absent.
 - **Mass conservation at a defender node.** A node's mass is `kappa` times
   the Kahan-compensated sum of `p`. The masses of a defender node's children
   sum to the parent's mass, within a stated tolerance. This is
-  `algorithm.md`'s `Σ_c wᵢ^(…,b,c) = wᵢ^(…,b)`. The check is necessary but
-  not sufficient: any reweighting that preserves totals passes it. The tests
+  `replenished_belief_evaluation.md`'s `Σ_c wᵢ^(…,b,c) = wᵢ^(…,b)`. The
+  check is necessary but not sufficient: any reweighting that preserves
+  totals passes it. The tests
   pair it with hand-derived values per child.
 - **`kappa` and `p` are separate; `w = kappa · p` is never stored.** `kappa`
   is the node's sample weight; `p` is per layout. Replenishment rescales
@@ -161,8 +162,8 @@ non-goals" says what is absent.
     covers it.
   - `SpreadPolicy::AllOptimal` spreads uniformly over every card with the
     best double-dummy score, across suits. Those cards are equally good but
-    not equivalent, and the positions are not isomorphic. `algorithm.md`
-    warns that such a defender is "not guaranteed to stay within the
+    not equivalent, and the positions are not isomorphic.
+    `problem_definition.md` warns that such a defender is "not guaranteed to stay within the
     requirements for the `W_{π,δ}` based formulation". Its `Ω = S × B`
     construction covers `AllOptimal`. The type does not say this.
 - **The double-dummy defender maximises tricks, so it is not best defence
@@ -308,7 +309,8 @@ non-goals" says what is absent.
   gives their coupling.
   - A sample can shrink to one layout consistent with the play. Its value
     gives the declarer strategy false certainty about an open position.
-    `algorithm.md` warns about this. `is_sample` and `BeliefView::space_size`
+    `replenished_belief_evaluation.md` warns about this. `is_sample` and
+    `BeliefView::space_size`
     make a collapsed sample visible to a strategy that checks.
   - With `replenish_below` set, a node with fewer layouts is topped up
     towards `sample_size` before it is evaluated further.
@@ -327,8 +329,8 @@ non-goals" says what is absent.
     to change, is exactly what this order prevents.
   - **The trigger reads only the node's layout count.** It never reads
     `is_sample`, the number of made or dead layouts, or anything else.
-    `algorithm.md` allows only sample size or total mass. Anything else adds
-    bias.
+    `replenished_belief_evaluation.md` allows only sample size or total
+    mass. Anything else adds bias.
   - Each new layout's `p_j` comes from replaying δ at every defender ply on
     the path, as ordinary expansion does. So it does not depend on draw
     order, on when replenishment ran, or on what else the node holds.
@@ -339,7 +341,8 @@ non-goals" says what is absent.
 - **The result with replenishment is a sample mean, not the true
   posterior.** A replenished layout arrives below declarer decisions already
   taken without it. New layouts join only below the node that replenished,
-  never a decision above it. `algorithm.md` accepts this. It stays
+  never a decision above it. `replenished_belief_evaluation.md` accepts
+  this. It stays
   tractable because a new layout's `p_j` depends only on the candidate and
   the observed history.
 
@@ -447,14 +450,15 @@ non-goals" says what is absent.
   "every layout is dead" means only "every layout drawn is dead". Gating
   both would disable cuts that are sound on a sample.
 - **Decision: the gate is not refined to the replenishment floor.**
-  `algorithm.md` allows early cuts once a node reaches such a floor.
+  `replenished_belief_evaluation.md` allows early cuts once a node reaches
+  such a floor.
   Re-enabling tier 2 there would buy a cut of unproven value: a bound call
   costs several defender-node calls and saves no later solve. The price is
   a second soundness argument to maintain as the floor moves. Cuts run
-  *after* replenishment at a node. That meets the intent of `algorithm.md`'s
-  floor rule: no cut on a node that replenishment could still top up. **The
-  gate stays exactly `! node.is_sample`, stricter than `algorithm.md`
-  requires.**
+  *after* replenishment at a node. That meets the intent of the floor rule
+  in `replenished_belief_evaluation.md`: no cut on a node that replenishment could still top up. **The
+  gate stays exactly `! node.is_sample`, stricter than
+  `replenished_belief_evaluation.md` requires.**
 - **A node whose own replenishment scan exhausts the source has
   `is_sample == false`, so tier 2 fires there.** The node holds all of its
   remaining belief space (see the doxygen of `BeliefNode::is_sample`). This
@@ -476,7 +480,8 @@ non-goals" says what is absent.
   3. **`DeclarerStrategy::state_key`** (above).
   4. **The order of a `LayoutSource` given to a sampling evaluator must be
      effectively random** with respect to consistency with any root:
-     "a randomised array of all possible layouts", in `algorithm.md`.
+     "a randomised array of all possible layouts", in
+     `replenished_belief_evaluation.md`.
      Sampling takes a prefix of that order. A sorted source, or one grouped
      by a property linked to consistency, gives a biased sample. Nothing
      here can detect that. `ExhaustiveLayoutSource` meets this obligation,

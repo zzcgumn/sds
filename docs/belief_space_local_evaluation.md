@@ -2,7 +2,7 @@
 
 ## What this is
 
-This library computes `P_make`, the probability that a contract makes.
+This library computes`P_make`, the probability that a contract makes.
 It takes a declarer strategy π and a defender strategy δ. It averages
 over a *belief space*: every layout consistent with what has been seen so
 far.

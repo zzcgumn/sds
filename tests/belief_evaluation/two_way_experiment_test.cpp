@@ -23,7 +23,7 @@
 // one, where the show-out happens during the search, and a root after that
 // trick, with the play history supplied. This exercises void_derivation.hpp,
 // history_verification.hpp and constrained_decomposition.hpp end to end
-// (see also docs/replenished_belief_evaluation/algorithm.md).
+// (see also docs/algorithms/replenished_belief_evaluation.md).
 
 namespace be = dds::belief_evaluation;
 

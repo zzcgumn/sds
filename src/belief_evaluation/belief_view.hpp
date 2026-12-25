@@ -23,8 +23,9 @@ namespace dds::belief_evaluation
 /// `space_size` is `node.layouts.size()` **only when `node.is_sample` is
 /// false**, and 0 otherwise. On a sample the true size is unknown. The
 /// drawn count would give a strategy false certainty: a node down to one
-/// layout would claim a space of one. algorithm.md warns about this. Use
-/// `entries.size()` for the number of layouts in the view.
+/// layout would claim a space of one. replenished_belief_evaluation.md
+/// warns about this. Use `entries.size()` for the number of layouts in the
+/// view.
 auto make_belief_view(BeliefNode const& node, std::vector<BeliefEntry>& scratch) -> BeliefView;
 
 }  // namespace dds::belief_evaluation

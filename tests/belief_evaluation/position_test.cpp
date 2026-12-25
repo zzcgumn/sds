@@ -24,7 +24,7 @@ namespace
 {
     // The pool per suit: the OR of all four hands. It is fixed for the whole
     // deal, so the starting position is renumbered once, as in the
-    // "randomised array" model of algorithm.md.
+    // "randomised array" model of replenished_belief_evaluation.md.
     auto pool_per_suit(Position const& position) -> std::array<unsigned, DDS_SUITS>
     {
         std::array<unsigned, DDS_SUITS> pool{};

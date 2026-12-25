@@ -22,7 +22,8 @@ enum class SpreadPolicy
     /// Touching cards are interchangeable: king or queen from KQ leaves
     /// isomorphic positions. So the uniform spread is the canonical
     /// distribution over an equivalence class, not a modelling guess. The
-    /// `W_{pi,delta}` derivation in algorithm.md covers it. This is
+    /// `W_{pi,delta}` derivation in replenished_belief_evaluation.md covers
+    /// it. This is
     /// restricted choice.
     TouchingSequence,
 
@@ -31,7 +32,7 @@ enum class SpreadPolicy
     ///
     /// These cards are equally *good* but not equivalent. The positions are
     /// not isomorphic, and the spread depends on how many suits tie.
-    /// algorithm.md warns that such a defender may fall outside the
+    /// problem_definition.md warns that such a defender may fall outside the
     /// `W_{pi,delta}` formulation. The general `Omega = S x B` construction
     /// covers it.
     AllOptimal,
