@@ -89,7 +89,7 @@ $$
 \end{aligned}
 $$
 
-Note that defender heuristics are not guaranteed to stay within the requirements for this $\mathbf{W}_{\pi,\delta}$ based formulation. The advanced probability theory formulation is needed to demonstrate that the recursive algorithm is still sound.
+Note that the [double-dummy defenders with heuristics](problem_definition.md#double-dummy-defenders-with-heuristics) are not guaranteed to stay within the requirements for this $\mathbf{W}_{\pi,\delta}$ based formulation. The [precise derivation](#precise-derivation) below is needed to demonstrate that the recursive algorithm is still sound.
 
 ## Early cuts
 

@@ -163,9 +163,10 @@ non-goals" says what is absent.
   - `SpreadPolicy::AllOptimal` spreads uniformly over every card with the
     best double-dummy score, across suits. Those cards are equally good but
     not equivalent, and the positions are not isomorphic.
-    `problem_definition.md` warns that such a defender is "not guaranteed to stay within the
-    requirements for the `W_{π,δ}` based formulation". Its `Ω = S × B`
-    construction covers `AllOptimal`. The type does not say this.
+    `replenished_belief_evaluation.md` warns that such a defender is "not
+    guaranteed to stay within the requirements for this `W_{π,δ}` based
+    formulation". Its `Ω = S × B` construction, in the precise derivation,
+    covers `AllOptimal`. The type does not say this.
 - **The double-dummy defender maximises tricks, so it is not best defence
   against a contract.** It solves with `target = -1`. A defender that knew
   the contract would be indifferent once the contract's fate is decided

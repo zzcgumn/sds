@@ -1,0 +1,62 @@
+<svg viewBox="0 0 700 700" xmlns="http://www.w3.org/2000/svg" width="700" height="700" role="img" font-family="ui-sans-serif, system-ui, sans-serif">
+  <title>Worked alpha-mu search trees for a two-world and a three-world holding</title>
+  <desc>Two search trees. The two-world tree shows a Max node unioning [1 0] and [0 1] into a front scoring 0.5. The three-world tree shows Line 1 keeping a two-vector front, and Line 2 reaching a Min node that reduces to [1 1 0] and gets cut.</desc>
+  <rect x="0" y="0" width="700" height="700" fill="#ffffff"/>
+  <style>
+    .node { fill: #f4f3ef; stroke: #3a3a3a; stroke-width: 1.5; }
+    .edge { stroke: #3a3a3a; stroke-width: 1.4; fill: none; }
+    .lbl { fill: #1a1a1a; font-size: 13px; }
+    .hd  { fill: #1a1a1a; font-size: 13px; font-weight: 700; }
+    .vec { fill: #1a1a1a; font-size: 14px; font-weight: 700; font-family: ui-monospace, monospace; }
+    .sub { fill: #6b6b6b; font-size: 11.5px; }
+    .ann { fill: #6b6b6b; font-size: 11.5px; font-style: italic; }
+    .cut { fill: #b0392a; font-size: 12.5px; font-weight: 700; }
+    .title { fill: #1a1a1a; font-size: 15px; font-weight: 700; }
+  </style>
+
+  <text x="24" y="30" class="title">Two worlds — strategy fusion</text>
+  <path class="edge" d="M330,96 L230,150"/>
+  <path class="edge" d="M330,96 L430,150"/>
+  <rect class="node" x="268" y="56" width="124" height="40" rx="8"/>
+  <text x="330" y="80" text-anchor="middle" class="hd">a — Max node</text>
+  <text x="330" y="130" text-anchor="middle" class="ann">∪ , drop dominated</text>
+  <text x="474" y="72" class="lbl">front = <tspan class="vec">{[1 0], [0 1]}</tspan></text>
+  <text x="474" y="90" class="sub">score = 0.50   (PIMC claims 1.0 ✗)</text>
+  <rect class="node" x="176" y="150" width="108" height="46" rx="8"/>
+  <text x="230" y="172" text-anchor="middle" class="vec">[1 0]</text>
+  <text x="230" y="188" text-anchor="middle" class="sub">heart finesse</text>
+  <rect class="node" x="376" y="150" width="108" height="46" rx="8"/>
+  <text x="430" y="172" text-anchor="middle" class="vec">[0 1]</text>
+  <text x="430" y="188" text-anchor="middle" class="sub">spade finesse</text>
+
+  <line x1="24" y1="232" x2="676" y2="232" stroke="#3a3a3a" stroke-width="0.6" opacity="0.35"/>
+
+  <text x="24" y="272" class="title">Three worlds — Min node, componentwise min, early cut</text>
+  <path class="edge" d="M350,338 L210,392"/>
+  <path class="edge" d="M350,338 L520,392"/>
+  <rect class="node" x="286" y="298" width="128" height="40" rx="8"/>
+  <text x="350" y="322" text-anchor="middle" class="hd">a — Max node</text>
+  <text x="452" y="304" class="lbl">front = <tspan class="vec">{[1 1 0], [0 1 1]}</tspan></text>
+  <text x="452" y="322" class="sub">score = 0.67</text>
+  <rect class="node" x="118" y="392" width="184" height="72" rx="8"/>
+  <text x="210" y="412" text-anchor="middle" class="hd">Line 1</text>
+  <text x="210" y="432" text-anchor="middle" class="vec">{[1 1 0], [0 1 1]}</text>
+  <text x="210" y="452" text-anchor="middle" class="sub">keep both — non-locality</text>
+  <rect class="node" x="410" y="392" width="220" height="150" rx="8"/>
+  <text x="520" y="412" text-anchor="middle" class="hd">c — Min node</text>
+  <text x="430" y="438" class="lbl">initial DDS:</text>
+  <text x="612" y="438" text-anchor="end" class="vec">[1 1 1]</text>
+  <text x="430" y="460" class="lbl">defender move:</text>
+  <text x="612" y="460" text-anchor="end" class="vec">[x 1 0]</text>
+  <text x="430" y="482" class="lbl">min →</text>
+  <text x="612" y="482" text-anchor="end" class="vec">[1 1 0]</text>
+  <line x1="424" y1="494" x2="616" y2="494" stroke="#3a3a3a" stroke-width="0.6" opacity="0.4"/>
+  <text x="520" y="514" text-anchor="middle" class="cut">[1 1 0] ≤ front(a)</text>
+  <text x="520" y="531" text-anchor="middle" class="cut">⇒ CUT — stop searching Line 2</text>
+
+  <rect x="24" y="586" width="652" height="92" rx="8" fill="none" stroke="#3a3a3a" stroke-width="0.8" opacity="0.5"/>
+  <text x="40" y="610" class="hd">How to read it</text>
+  <text x="40" y="632" class="lbl"><tspan class="hd">Max node:</tspan>  union the children's fronts, discard dominated vectors.   Keeps every non-dominated option open.</text>
+  <text x="40" y="652" class="lbl"><tspan class="hd">Min node:</tspan>  componentwise minimum across the defender's moves (per world, the defender picks its best).</text>
+  <text x="40" y="672" class="lbl"><tspan class="vec" font-size="12">x</tspan> = move impossible in that world; treated optimistically as a 1 in dominance tests.   Cut when a front ≤ an upper Max front.</text>
+</svg>
