@@ -2,6 +2,8 @@
 
 This algorithm estimates $P_{make}$ recursively under the assumption that each node can be solved locally. This does, in bridge terms, correspond to declarer and defender models that are not capable of deceptive plays.
 
+This document uses the notation and defender models of [the problem definition](problem_definition.md). Read its sections [Declarer play plan definition](problem_definition.md#declarer-play-plan-definition) and [Describing a declarer play problem](problem_definition.md#describing-a-declarer-play-problem) first. Works cited by author are listed in its [bibliography](problem_definition.md#bibliography).
+
 ## Local Defender Models and the Markov Property
 
 Local defender models only reason about the information available within the current branch of the search tree. This implies that each node in the search tree can be treated independently and all information that is available can be recorded in the belief space. This establishes a Markov property for the search tree.
@@ -107,7 +109,7 @@ Searching the full belief space is infeasible for a full bridge deal, so we have
 
 Running the evaluation algorithm over a sample means the calculation might end prematurely. The sample may contain only one layout consistent with the observed play. The sample can, however, be replenished between each defender move. Replenishing adds new layouts that are consistent with the play so far. This works because each recursive search step can be evaluated locally and contains the entire history.
 
-Sampling and replenishing requires that the weights are kept consistent. With a sample size of $M$ we change the prior at the root node to $w^{\left(\mid\pi\right)}=1/M$. 
+Sampling and replenishing requires that the weights are kept consistent. With a sample size of $N_s$ we change the prior at the root node to $w^{\left(\mid\pi\right)}=1/N_s$. 
 
 Early cuts must not be evaluated at a node that is at or below the replenishment floor. They would fire automatically at a node with only one layout left.
 
@@ -123,7 +125,7 @@ Whether we resample or enumerate the remaining belief space, the total probabili
 
 $$
 \begin{aligned}
-\kappa^{\left( \mid \pi\right)} &= {1 \over M} \\
+\kappa^{\left( \mid \pi\right)} &= {1 \over N_s} \\
 w_i^{\left(a,b,c,\cdots \mid \pi \right)} &= \kappa^{\left( a,b,c,\cdots \mid \pi\right)} \times p_i^{\left(a,b,c,\cdots \mid \pi \right)}
 \end{aligned}
 $$
@@ -150,7 +152,7 @@ Another way to reuse previous results would be to record which strategies worked
 
 ## Limited search depth and strategy fusion
 
-Another possible approximation is to base each declarer decision on a limited number of plays and the double-dummy result at a leaf node. PIMC, as used by GIB for instance, is equivalent to belief space search with a maximum depth of one declarer play decision. The problem with a limited search depth is that it allows strategy fusion, which we can think of as kicking the can down the road.
+Another possible approximation is to base each declarer decision on a limited number of plays and the double-dummy result at a leaf node. PIMC, as used by GIB (Ginsberg 2001) for instance, is equivalent to belief space search with a maximum depth of one declarer play decision. The problem with a limited search depth is that it allows strategy fusion (Frank and Basin 1998; Long et al. 2010), which we can think of as kicking the can down the road.
 
 A guess can then be scored as a certainty, provided it can be postponed until beyond the search depth. Take a trump suit missing the queen, with four cards out, where the finesse can be taken in either direction. Each layout in the sample is solved by whichever finesse works in that layout, so the guess appears to succeed every time.
 
@@ -202,7 +204,7 @@ $$
 \mathcal{F}_0 \subseteq \mathcal{F}_1 \subseteq \mathcal{F}_2 \cdots \subseteq \mathcal{F}_T 
 $$
 
-which is known as a filtration. This unlocks the full machinery of Martingale theory. Note that  $\mathcal{F}_T = 2^\Omega$ since observing all cards identifies exactly one element in $\Omega$. 
+which is known as a filtration. This unlocks the full machinery of Martingale theory (Williams, *Probability with Martingales*). Note that  $\mathcal{F}_T = 2^\Omega$ since observing all cards identifies exactly one element in $\Omega$. 
 
 Filtrations come to life by relationships between random variables that are defined over different $\mathcal{F}_n$. A sequence of random variables, $X_0, X_1, \cdots, X_T$ is said to be adapted if $X_n$ is measurable over $\mathcal{F}_n$ for all $n$. Any random variable $X$ that is measurable over $\Omega$ gives rise to an adapted sequence $E\left[ X | \mathcal{F}_0\right], E\left[ X | \mathcal{F}_1\right], \cdots, E\left[ X | \mathcal{F}_T \right]$. A filtration can be viewed as a tool that allows us to follow how knowledge about a random variable evolves.
 
@@ -286,7 +288,7 @@ What is always possible is to take two fixed declarer play strategies and compar
 
 ## Comparison with αμ-search
 
-Cazenave and Ventos have published an algorithm for finding an optimal declarer play plan that they call $\alpha\mu$-search. It is an anytime heuristic search algorithm for incomplete information games. Given enough time and all possible layouts, it converges to a single-dummy solver for declarer play at bridge. From each search node the algorithm returns a set of indicator functions over possible layouts. Each indicator function corresponds to a declarer play strategy for the next $M$ moves. Strategies that are dominated by another strategy are dropped from the returned set.
+Cazenave and Ventos have published an algorithm for finding an optimal declarer play plan that they call [$\alpha\mu$-search](alpha_mu.md). It is an anytime heuristic search algorithm for incomplete information games. Given enough time and all possible layouts, it converges to a single-dummy solver for declarer play at bridge. From each search node the algorithm returns a set of indicator functions over possible layouts. Each indicator function corresponds to a declarer play strategy for the next $M$ moves. Strategies that are dominated by another strategy are dropped from the returned set.
 
 At the root node, declarer then chooses a strategy that maximises the probability that the contract makes. This approach handles both strategy fusion and non-locality correctly when searching for an optimal declarer play plan. It requires that the search depth and sample size are large enough.
 

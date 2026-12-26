@@ -1,6 +1,6 @@
 # Belief Space
 
-Declarer play bots typically use Perfect Information Monte Carlo (PIMC) to decide which card to play. The idea is to generate a set of layouts that are consistent with the bidding and play. This note outlines options for designing improved algorithms.
+Declarer play bots typically use Perfect Information Monte Carlo (PIMC) to decide which card to play (Ginsberg 2001). The idea is to generate a set of layouts that are consistent with the bidding and play. This note outlines options for designing improved algorithms.
 
 We will use the term belief space for the set of all layouts that we think are plausible. The name reflects what declarer believes the actual layout could be, or must be. Declarer may of course have got it all wrong. Psychic bids and deceptive play to fool the opponents do happen. They are among the many reasons bridge is such a fascinating game. 
 
@@ -98,7 +98,7 @@ This algorithm assumes local defender models, which introduces a Markov property
 
 ### $\alpha\mu$ Search
 
-Each layout in the belief space is tagged as win or loss depending on whether declarer would make the contract given the declarer play plan. Defender nodes are min nodes and defender models are allowed to take the declarer play plan into account when choosing a card to play. They may choose a card that is not double dummy optimal, but wins against the actual declarer play plan. This non-locality means that there is no Markov property even though the algorithm is still recursive. See [alpha mu search](alpha_mu.md) for further details.
+Each layout in the belief space is tagged as win or loss depending on whether declarer would make the contract given the declarer play plan. Defender nodes are min nodes and defender models are allowed to take the declarer play plan into account when choosing a card to play. They may choose a card that is not double dummy optimal, but wins against the actual declarer play plan. This non-locality (Frank and Basin 1998; Long et al. 2010) means that there is no Markov property even though the algorithm is still recursive. See [alpha mu search](alpha_mu.md) for further details.
 
 ## Possible Future Research
 
@@ -109,11 +109,12 @@ Martin Nygren, Maida Vale, January 2027
 ## Bibliography
 
 - Tristan Cazenave, Veronique Ventos, The αµ Search Algorithm for the Game of Bridge. In Monte Carlo Search Workshop at IJCAI 2020. https://doi.org/10.48550/arXiv.1911.07960
-- Tristan Cazenave, Swann Legras, Veronique Ventos, Optimizing αμ, Monte Carlo Search Workshop at IJCAI 2020. https://doi.org/10.48550/arXiv.2101.12639
+- Tristan Cazenave, Swann Legras, Veronique Ventos, Optimizing αμ, arXiv:2101.12639, 2021. https://doi.org/10.48550/arXiv.2101.12639
 - David Williams, Probability with Martingales, Cambridge University Press, ISBN 0-521-40605-6
-- Junkang Li, Bruno Zanuttini, Veronique Ventos, Aidan N Gomez, Opponent-model search in games with incomplete information, Proceedings of the AAAI Conference on Artificial Intelligence, Vol. 38, No. 9, pp. 9840–9847, 2024. https://doi.org/10.1609/aaai.v38i9.28844
+- Junkang Li, Bruno Zanuttini, Veronique Ventos, Opponent-model search in games with incomplete information, Proceedings of the AAAI Conference on Artificial Intelligence, Vol. 38, No. 9, pp. 9840–9847, 2024. https://doi.org/10.1609/aaai.v38i9.28844
 - Ian Frank and David Basin, A theoretical and empirical investigation of search in imperfect information games, Theoretical Computer Science 252(1–2), 2001, pp. 217–256. https://www.sciencedirect.com/science/article/pii/S0304397500000839
 - Ian Frank and David Basin, Search in games with incomplete information: a case study using Bridge card play, Artificial Intelligence 100(1–2), 1998, pp. 87–123. https://www.sciencedirect.com/science/article/pii/S0004370297000829
+- Jeffrey Long, Nathan R. Sturtevant, Michael Buro, Timothy Furtak, Understanding the Success of Perfect Information Monte Carlo Sampling in Game Tree Search, Proceedings of the Twenty-Fourth AAAI Conference on Artificial Intelligence (AAAI-10), 2010.
 - Matthew L. Ginsberg, GIB: Imperfect Information in a Computationally Challenging Game, JAIR 14, 2001, pp. 303–358. https://arxiv.org/abs/1106.0669
 
 This bibliography is intended as an introduction to the existing literature. It is not a complete list of the original work underpinning this note.

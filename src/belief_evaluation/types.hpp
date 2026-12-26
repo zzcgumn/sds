@@ -41,7 +41,7 @@ using StateKey = std::string;
 /// SampleWeight, as in the notation of replenished_belief_evaluation.md.
 using Probability = double;
 
-/// kappa: the sample weight along a search path. 1/M at the root of a
+/// kappa: the sample weight along a search path. 1/N_s at the root of a
 /// sampled evaluation.
 using SampleWeight = double;
 
