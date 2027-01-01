@@ -685,7 +685,7 @@ with no renaming or include-order trick.
   not change this: its lookahead is private, and `evaluate()` still calls
   `play()` once per node.
 - No lookup tables or equivalence classes beyond the exact gap removal of
-  `renumber()`. In particular, no small-card (`least_win`) approximation.
+  `renumber()`. In particular, no small-card (`least_win`) abstraction.
 - No expected-tricks variant of the evaluator. `p_make` is always a
   probability. `BruteForceDeclarer`'s `DeclarerObjective::MaximizeExpectedTricks`
   is only the objective its internal search uses to choose a card.
