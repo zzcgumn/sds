@@ -1,8 +1,9 @@
 
-# αμ in natural mathematical language
+# $\alpha\mu$ in natural mathematical language
 
-A reading of the αμ algorithm that strips away the multi-objective notation and
-shows where the "competing objectives" actually live. Companion papers:
+This note focuses on the mathematical structure of the $\alpha\mu$ algorithm. The original papers contain a fair amount of background material on how the game of bridge works and they do also use a multi-objective notation that one would normally associate with optimising under competing objectives, a standard example would be optimising an investment portfolio where minimising risk and maximising the return are two desirable and conflicting objectives. This note also tries to highlight where optimising declarer play contains competing objectives.
+
+Companion papers:
 [The αμ Search Algorithm for the Game of Bridge](https://doi.org/10.48550/arXiv.1911.07960)
 (Cazenave and Ventos) and
 [Optimizing αμ](https://doi.org/10.48550/arXiv.2101.12639)
@@ -11,19 +12,19 @@ shows where the "competing objectives" actually live. Companion papers:
 
 ## The setup
 
-Declarer (**Max**) has incomplete information: they do not know how the defenders'
-cards are split. Model this as a finite set of **possible worlds**
-$`W = \{w_1, \dots, w_n\}`$ — the full deals consistent with everything Max currently
-knows (bidding, opening-lead conventions, cards played so far). The defenders
-(**Min**) are pessimistically assumed to have *perfect* information: they know the
-real deal. That asymmetry is the whole game αμ models.
+Declarer tries to maximise the chance to make the contract and declarer decisions points are called $Max$ nodes. Defender decisions are called $Min$ nodes as they try to achieve the opposite. 
 
-A **strategy** $\sigma$ for declarer is a complete plan of play, subject to the
-constraint that Max must play the *same* card in worlds it cannot tell apart — one
-strategy applied across all of $W$. Fix such a $\sigma$, let the defenders play
-optimally (double-dummy) in each world, and $\sigma$ induces a vector
+Declarer's knowledge is contained in the belief space and we will treat all layouts in the belief space as an indexed set. We will use the term array and the computer science style notation $\left [l \right ]$ for and indexed set where $l_i = \left [ l  \right ] \left ( i \right )$. Cazenave and Ventos use the term vector, but this is not preferred as there is no addition or inner product. Cazenave and Ventos use the term possible worlds instead of belief space.
 
-$$v(\sigma) \in \\{0,1\\}^n, \qquad v(\sigma)[w] = 1 \iff \sigma \text{ makes the contract in world } w.$$
+Defenders are pessimistically presumed to have perfect information.
+
+Recall that a declarer play plan is a decision strategy $\pi$ that defenders are allowed to know. Applying $\pi$ to a layout $B$ creates a boolean variable $s \in \left { 0, 1 \right }$ where $1$ means that the contract makes. Applying $\pi$ to all layouts $[B]$ induces a boolean array $\left [ s \right ]$ which encodes whether the contract made for the layout $B_i$.
+
+Declarer's alternatives - choices at $Max$ nodes - produce a set of arrays, one for each strategy still in play. Note that there will be only be a single array when there is only one declarer plan to choose between.
+
+Layouts that are no longer possible cannot are marked with the placeholder symbol $x$. This allows us to compare arrays entry by entry at nodes above the current one, see the section about how the recursion works.
+
+>> Continue to rewrite from here.
 
 ## What the vectors are, and where the objectives hide
 
