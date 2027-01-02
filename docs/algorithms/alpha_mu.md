@@ -18,7 +18,7 @@ Declarer's knowledge is contained in the belief space and we will treat all layo
 
 Defenders are pessimistically presumed to have perfect information.
 
-Recall that a declarer play plan is a decision strategy $\pi$ that defenders are allowed to know. Applying $\pi$ to a layout $B$ creates a boolean variable $s \in \left { 0, 1 \right }$ where $1$ means that the contract makes. Applying $\pi$ to all layouts $[B]$ induces a boolean array $\left [ s \right ]$ which encodes whether the contract made for the layout $B_i$.
+Recall that a declarer play plan is a decision strategy $\pi$ that defenders are allowed to know. Applying $\pi$ to a layout $B$ creates a boolean variable $s \in \left \\{ 0, 1 \right \\}$ where $1$ means that the contract makes. Applying $\pi$ to all layouts $\left [B \right ]$ induces a boolean array $\left [ s \right ]$ which encodes whether the contract made for the layout $B_i$.
 
 Declarer's alternatives - choices at $Max$ nodes - produce a set of arrays, one for each strategy still in play. Note that there will be only be a single array when there is only one declarer plan to choose between.
 
